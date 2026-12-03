@@ -95,11 +95,11 @@ public class UDPHeadTracker : MonoBehaviour, IHeadTracker
     }
     
     /// <inheritdoc />
-    public Tuple<Vector3, Quaternion> GetHeadTrackerOffset(Vector3 basePosition, Quaternion baseOrientation)
+    public (Vector3 position, Quaternion rotation) GetHeadTrackerOffset(Vector3 basePosition, Quaternion baseOrientation)
     {
         // Default: return base values if no client
         if (_udpClient == null)
-            return new Tuple<Vector3, Quaternion>(basePosition, baseOrientation);
+            return (basePosition, baseOrientation);
 
         // Poll for new data (only reads when called, not in background)
         bool hasNewData;
@@ -112,7 +112,7 @@ public class UDPHeadTracker : MonoBehaviour, IHeadTracker
             Debug.LogError("UDPClient.UpdatePose threw an exception.");
             Debug.LogException(ex);
             ShutDownUdp();
-            return new Tuple<Vector3, Quaternion>(basePosition, baseOrientation);
+            return (basePosition, baseOrientation);
         }
 
         var latestPose = _udpClient.LatestPose;
@@ -124,8 +124,8 @@ public class UDPHeadTracker : MonoBehaviour, IHeadTracker
         var centerInv = Quaternion.Inverse(_centerOrientation);
         var offsetPosition = centerInv * (position - _centerPosition);
         var offsetOrientation = centerInv * orientation;
-
-        var result = new Tuple<Vector3, Quaternion>(offsetPosition, offsetOrientation);
+        
+        (Vector3 position, Quaternion rotation) result = (offsetPosition, offsetOrientation);
 
         if (hasNewData)
         {
@@ -143,7 +143,7 @@ public class UDPHeadTracker : MonoBehaviour, IHeadTracker
                 0f, 1f,
                 Mathf.Clamp01((_staleDataDuration - trackingLostTimeoutSeconds) / trackingLostRecenterDurationSeconds)
             );
-            result = new Tuple<Vector3, Quaternion>(
+            result = (
                 Vector3.Lerp(offsetPosition, basePosition, t),
                 Quaternion.Slerp(offsetOrientation, baseOrientation, t)
             );
