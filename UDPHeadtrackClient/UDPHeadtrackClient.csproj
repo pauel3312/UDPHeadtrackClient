@@ -11,15 +11,14 @@
         <PackageId>Pauel3312.UHTC</PackageId>
         <Title>UDP Headtrack Client for Nuclear Option</Title>
         <Description>UDP headtrack client bound to 0.0.0.0:4242 made for use with Opentrack's UDP output</Description>
-        <Version>0.34.6.0</Version>
+        <Version>0.35.0.0</Version>
         <Authors>Pauel3312</Authors>
         <PackageTags>nuclear;option;bepinex;headtrack;opentrack</PackageTags>
 
         <!-- Package Information -->
         <PackageReadmeFile>README.md</PackageReadmeFile>
-<!--        TODO-->
-<!--        <PackageProjectUrl>https://github.com/GrayWar-NO/GrayWar-Server-Plugin</PackageProjectUrl>-->
-<!--        <RepositoryUrl>https://github.com/GrayWar-NO/GrayWar-Server-Plugin</RepositoryUrl>-->
+        <PackageProjectUrl>https://github.com/pauel3312/UDPHeadtrackClient</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/pauel3312/UDPHeadtrackClient</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
 
         <!-- Build Information -->
