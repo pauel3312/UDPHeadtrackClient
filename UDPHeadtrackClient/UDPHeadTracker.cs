@@ -50,8 +50,8 @@ public class UDPHeadTracker : MonoBehaviour, IHeadTracker
             if (_instance != null) return _instance;
             var go = new GameObject("UDP Head Tracker");
             _instance = go.AddComponent<UDPHeadTracker>();
-            _instance.udpAddress = "0.0.0.0";
-            _instance.udpPort = 4242;
+            _instance.udpAddress = Plugin.Address.Value;
+            _instance.udpPort = (int)Plugin.Port.Value;
             _instance.trackingLostTimeoutSeconds = 1f;
             _instance.trackingLostRecenterDurationSeconds = 0.5f;
             DontDestroyOnLoad(go);
