@@ -10,8 +10,8 @@
         <RootNamespace>UHTC</RootNamespace>
         <PackageId>Pauel3312.UHTC</PackageId>
         <Title>UDP Headtrack Client for Nuclear Option</Title>
-        <Description>UDP headtrack client bound to 0.0.0.0:4242 made for use with Opentrack's UDP output</Description>
-        <Version>0.35.1.0</Version>
+        <Description>UDP headtrack client made for use with Opentrack's UDP protocol</Description>
+        <Version>0.35.2.0</Version>
         <Authors>Pauel3312</Authors>
         <PackageTags>nuclear;option;bepinex;headtrack;opentrack</PackageTags>
 

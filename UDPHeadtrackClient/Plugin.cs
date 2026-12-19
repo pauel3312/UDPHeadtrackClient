@@ -23,7 +23,7 @@ public class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
-        Address = Config.Bind("General", "UDP port", "127.0.0.1", new ConfigDescription("The address it will bind."));
+        Address = Config.Bind("General", "UDP address", "127.0.0.1", new ConfigDescription("The address it will bind."));
         Port = Config.Bind("General", "UDP port", 4242u, new ConfigDescription("The port for UDP transport", new AcceptableValueRange<uint>(0u, 65535u)));
         Instance = this;
         Log = Logger;
